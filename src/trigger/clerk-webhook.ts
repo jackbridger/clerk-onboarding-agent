@@ -1,4 +1,4 @@
-import { webhook, webhooks } from "@trigger.dev/sdk";
+import { idempotencyKeys, webhook, webhooks } from "@trigger.dev/sdk";
 import type { WebhookEvent } from "@clerk/backend";
 import { onboardNewUser } from "./onboard-new-user";
 
@@ -13,10 +13,10 @@ export const clerkUserCreated = webhook({
   endpoint: clerk,
   filter: "event.type == 'user.created'",
   onEvent: async ({ event }) => {
-    // The key makes a resent event a no-op instead of onboarding the same user twice.
-    await onboardNewUser.trigger(
-      { userId: event.data.id },
-      { idempotencyKey: `onboard-${event.data.id}` },
-    );
+    // Global scope: one onboarding per user, even if the event is resent later.
+    const idempotencyKey = await idempotencyKeys.create(`onboard-${event.data.id}`, {
+      scope: "global",
+    });
+    await onboardNewUser.trigger({ userId: event.data.id }, { idempotencyKey });
   },
 });

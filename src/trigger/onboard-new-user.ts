@@ -31,7 +31,8 @@ import {
 // Turns every AI SDK call below into a span in the run trace, with its prompts and tool calls.
 registerTelemetry(new OpenTelemetry());
 
-const model = google(process.env.GEMINI_MODEL ?? "gemini-3.8-flash");
+// || rather than ??, because .env.example leaves GEMINI_MODEL empty
+const model = google(process.env.GEMINI_MODEL || "gemini-3.8-flash");
 // Free-tier Gemini often answers "high demand" for a few seconds; back off and retry instead of failing.
 const MODEL_RETRIES = 5;
 const MAX_PAGES = 5;

@@ -66,7 +66,7 @@ You need Node.js 22 or later, pnpm, and accounts with [Clerk](https://clerk.com)
 | `SUPABASE_URL`                      | Supabase → **Connect** (top of the project) → **Server** → `SUPABASE_URL`                    |
 | `SUPABASE_SECRET_KEY`               | Supabase → **Connect** (top of the project) → **Server** → `SUPABASE_SECRET_KEY`             |
 | `APP_URL`                           | Where the app runs; defaults to `http://localhost:3000`. Used in invitation and email links. |
-| `TRIGGER_SECRET_KEY`                | Trigger.dev → API keys. Needs **Waitpoints: Read and write** (the Operator preset has it).   |
+| `TRIGGER_SECRET_KEY`                | Trigger.dev → API keys. Create a key with the **Waitpoints only** access preset.             |
 | `GOOGLE_GENERATIVE_AI_API_KEY`      | Google AI Studio → Get API key                                                               |
 | `ZOHO_CPAAS_TOKEN`                  | Zoho CPaaS → your Mail Agent → SMTP/API → Send Mail token                                    |
 | `ZOHO_CPAAS_FROM_ADDRESS`           | An address on a domain you've verified in Zoho CPaaS                                         |
